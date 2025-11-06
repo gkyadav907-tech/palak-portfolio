@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Palak Singh — Physiotherapy Student</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/your_kit_id.js" crossorigin="anonymous"></script>
+
+  <meta name="description" content="Palak Singh — Physiotherapy Student portfolio.">
+
+  <style>
+    :root{
+      --bg1:#f7e9ff; /* soft lavender */
+      --bg2:#ffeef6; /* soft pink */
+      --glass: rgba(255,255,255,0.18);
+      --glass-strong: rgba(255,255,255,0.28);
+      --accent: #8b5cf6; /* lavender-ish */
+      --muted:#6b6b7a;
+      --card-shadow: 0 10px 30px rgba(139,92,246,0.12);
+      --radius:18px;
+      font-family: 'Poppins', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);
+      color:#1f1f2e;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* Floating soft bubbles background */
+    .bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;}
+    .bubble{
+      position:absolute;border-radius:50%;opacity:0.12;filter:blur(8px);
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.7), rgba(139,92,246,0.35));
+      transform:translate3d(0,0,0);
+      animation:floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(120vh) scale(0.6);opacity:0}
+      10%{opacity:0.12}
+      50%{opacity:0.18}
+      100%{transform:translateY(-40vh) scale(1);opacity:0}
+    }
+
+    /* Page container */
+    .wrapper{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+
+    /* Navbar */
+    header{backdrop-filter: blur(6px);position:sticky;top:16px;z-index:20;padding:12px 20px;display:flex;justify-content:center}
+    .nav-inner{max-width:1100px;width:100%;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#f472b6);box-shadow:var(--card-shadow);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a.active{background:rgba(255,255,255,0.12);color:var(--accent);box-shadow:0 6px 18px rgba(139,92,246,0.08)}
+    .hamburger{display:none}
+
+    /* Hero */
+    .hero{padding:80px 20px 40px;display:flex;align-items:center;justify-content:center}
+    .hero-inner{max-width:1100px;width:100%;display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+
+    .hero-content{background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));padding:36px;border-radius:var(--radius);box-shadow:var(--card-shadow)}
+    .name{font-size:2.4rem;margin:0 0 6px;font-weight:700}
+    .subtitle{color:var(--muted);font-weight:600;margin-bottom:8px}
+    .tagline{font-size:1.05rem;color:#333;margin-bottom:18px;min-height:48px}
+    .cta{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;border:none;cursor:pointer;background:rgba(255,255,255,0.12);color:#fff;text-decoration:none;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#f472b6);box-shadow:0 8px 24px rgba(139,92,246,0.18)}
+
+    /* Profile card */
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));padding:24px;border-radius:20px;display:flex;flex-direction:column;align-items:center;box-shadow:var(--card-shadow)}
+    .avatar{width:180px;height:180px;border-radius:50%;overflow:hidden;border:6px solid rgba(255,255,255,0.12);box-shadow:0 12px 30px rgba(0,0,0,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .role{margin-top:14px;font-weight:600;color:var(--muted)}
+
+    /* Sections */
+    section{max-width:1100px;margin:36px auto;padding:0 20px}
+    .card{background:var(--glass);padding:20px;border-radius:16px;box-shadow:var(--card-shadow)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center}
+    .about p{line-height:1.6;color:#2a2a3a}
+
+    /* Education timeline */
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .timeline-item{display:flex;gap:14px;align-items:flex-start}
+    .timeline-item .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--accent),#f472b6);box-shadow:0 6px 18px rgba(139,92,246,0.12)}
+    .timeline-item .content{background:rgba(255,255,255,0.03);padding:12px;border-radius:12px}
+    .timeline-item h4{margin:0}
+    .timeline-item p{margin:4px 0 0;color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill{background:white;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;transition:transform .28s ease, box-shadow .28s ease}
+    .skill:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(27,27,39,0.08)}
+    .skill h5{margin:0}
+    .progress{width:100%;height:8px;background:rgba(0,0,0,0.06);border-radius:999px;overflow:hidden}
+    .progress > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#f472b6);transform-origin:left}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .socials{display:flex;flex-direction:column;gap:10px}
+    .socials a{display:inline-flex;gap:10px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,0.04)}
+    .contact-form{backdrop-filter: blur(6px);padding:18px;border-radius:14px}
+    .input{width:100%;padding:12px;border-radius:10px;border:none;outline:none;background:rgba(255,255,255,0.06);margin-bottom:12px;font-size:0.96rem}
+    .submit{width:100%;padding:12px;border-radius:10px;border:none;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--accent),#f472b6);box-shadow:0 12px 30px rgba(139,92,246,0.12);color:white}
+
+    /* Footer */
+    footer{padding:20px;text-align:center;color:var(--muted)}
+
+    /* Scroll to top */
+    .to-top{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent),#f472b6);width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;box-shadow:0 12px 30px rgba(139,92,246,0.14);cursor:pointer;opacity:0;transform:translateY(10px);transition:all .28s}
+    .to-top.show{opacity:1;transform:translateY(0)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-inner{grid-template-columns:1fr;}
+      .about{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr;}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+      .hamburger{display:block}
+    }
+    @media (max-width:520px){
+      .skills-grid{grid-template-columns:1fr}
+      .brand .logo{width:44px;height:44px}
+      .name{font-size:1.6rem}
+      .avatar{width:140px;height:140px}
+      header{padding:8px 12px}
+      .hero{padding:36px 12px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bubbles" aria-hidden="true">
+    <!-- several bubble elements with random positions and sizes -->
+    <span class="bubble" style="left:8%;width:260px;height:260px;animation-duration:36s;bottom:-40vh;"></span>
+    <span class="bubble" style="left:28%;width:140px;height:140px;animation-duration:28s;bottom:-30vh;opacity:0.1"></span>
+    <span class="bubble" style="left:62%;width:340px;height:340px;animation-duration:46s;bottom:-60vh;opacity:0.08"></span>
+    <span class="bubble" style="left:84%;width:200px;height:200px;animation-duration:32s;bottom:-20vh;opacity:0.12"></span>
+    <span class="bubble" style="left:46%;width:90px;height:90px;animation-duration:22s;bottom:-10vh;opacity:0.14"></span>
+  </div>
+
+  <div class="wrapper">
+
+    <header>
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo">PS</div>
+          <div>
+            <div style="font-weight:700">Palak Singh</div>
+            <div style="font-size:12px;color:var(--muted)">Physiotherapy Student</div>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="hamburger" aria-hidden="true">
+          <button class="btn" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+
+        <div class="hero-content card" data-aos="fade-up">
+          <div class="subtitle">Physiotherapy Student | Health & Wellness Learner</div>
+          <h1 class="name">Palak Singh</h1>
+          <div class="tagline" id="tagline">Aspiring physiotherapist passionate about health, movement, and healing.</div>
+
+          <div class="cta">
+            <a class="btn primary" id="linkedinBtn" href="#" target="_blank"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
+            <a class="btn" id="instagramBtn" href="#" target="_blank"><i class="fab fa-instagram"></i> Follow on Instagram</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" data-aos="fade-left">
+          <div class="avatar">
+            <img src="profile.jpg" alt="Palak Singh — Profile photo (replace with real photo)">
+          </div>
+          <div class="role">1st Year — BPT (Lovely Professional University)</div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card" data-aos="fade-up">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+        <h2 style="margin:0">About Me</h2>
+        <div style="color:var(--muted);font-weight:600">Compassion • Learning • Movement</div>
+      </div>
+
+      <div class="about" style="margin-top:18px">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div style="width:200px;height:200px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#fff,rgba(255,255,255,0.03));display:flex;align-items:center;justify-content:center;box-shadow:var(--card-shadow);">
+            <img src="profile.jpg" alt="Profile placeholder" style="width:100%;height:100%;object-fit:cover">
+          </div>
+        </div>
+        <div>
+          <p>
+            I’m Palak Singh, a first-year Physiotherapy student at Lovely Professional University (LPU). I’m deeply interested in understanding the human body, rehabilitation, and helping people recover through movement and therapy. I believe in lifelong learning and compassion as the foundation of good healthcare.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="card" data-aos="fade-up">
+      <h2>Education</h2>
+      <div class="timeline" style="margin-top:14px">
+        <div class="timeline-item">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="content">
+            <h4>BPT (Bachelor of Physiotherapy)</h4>
+            <p>Lovely Professional University — 2025 &ndash; 2029</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="card" data-aos="fade-up">
+      <h2>Skills & Interests</h2>
+      <p style="color:var(--muted)">Clinical interests, soft skills, and areas I enjoy learning about.</p>
+
+      <div class="skills-grid" style="margin-top:16px">
+        <div class="skill" data-aos="fade-up" data-aos-delay="50">
+          <h5>Human Anatomy</h5>
+          <div class="progress" aria-hidden="true"><span style="width:88%"></span></div>
+        </div>
+
+        <div class="skill" data-aos="fade-up" data-aos-delay="80">
+          <h5>Exercise Therapy</h5>
+          <div class="progress" aria-hidden="true"><span style="width:78%"></span></div>
+        </div>
+
+        <div class="skill" data-aos="fade-up" data-aos-delay="110">
+          <h5>Patient Care</h5>
+          <div class="progress" aria-hidden="true"><span style="width:82%"></span></div>
+        </div>
+
+        <div class="skill" data-aos="fade-up" data-aos-delay="140">
+          <h5>Health & Fitness Awareness</h5>
+          <div class="progress" aria-hidden="true"><span style="width:75%"></span></div>
+        </div>
+
+        <div class="skill" data-aos="fade-up" data-aos-delay="170">
+          <h5>Teamwork & Empathy</h5>
+          <div class="progress" aria-hidden="true"><span style="width:90%"></span></div>
+        </div>
+
+        <div class="skill" data-aos="fade-up" data-aos-delay="200">
+          <h5>Research & Learning</h5>
+          <div class="progress" aria-hidden="true"><span style="width:68%"></span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card" data-aos="fade-up">
+      <h2>Let’s Connect</h2>
+      <div class="contact-grid" style="margin-top:14px">
+
+        <div>
+          <div class="socials">
+            <a id="linkedinSocial" href="#" target="_blank"><i class="fab fa-linkedin fa-lg"></i> LinkedIn </a>
+            <a id="instagramSocial" href="#" target="_blank"><i class="fab fa-instagram fa-lg"></i> Instagram </a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted)">
+            <p>Or send a quick message using the form — this site has no backend, so messages are local only. Use this template to wire up later to your email provider or server.</p>
+          </div>
+        </div>
+
+        <div class="contact-form card">
+          <form id="contactForm">
+            <input class="input" type="text" id="name" name="name" placeholder="Your name" required>
+            <input class="input" type="email" id="email" name="email" placeholder="Your email" required>
+            <textarea class="input" id="message" name="message" placeholder="Message" rows="5" required></textarea>
+            <button class="submit" type="submit">Send Message</button>
+            <div id="formMsg" style="margin-top:10px;color:var(--muted);font-weight:600;display:none"></div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <small>© 2025 Palak Singh | All Rights Reserved</small>
+    </footer>
+
+  </div>
+
+  <div class="to-top" id="toTop" aria-hidden="true"><i class="fas fa-chevron-up"></i></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({duration:700,once:true,easing:'ease-out-cubic'});
+
+    // Typing/fade for tagline (simple)
+    (function taglineAnim(){
+      const el = document.getElementById('tagline');
+      const text = el.textContent.trim();
+      el.textContent = '';
+      let i=0;
+      function type(){
+        if(i<=text.length){
+          el.textContent = text.slice(0,i);
+          i++;
+          setTimeout(type,20 + Math.random()*30);
+        }
+      }
+      setTimeout(type,500);
+    })();
+
+    // Smooth scroll & active nav highlight
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(a=>a.addEventListener('click', e=>{
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+
+    // Update active link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    function onScroll(){
+      const scrollY = window.pageYOffset;
+      sections.forEach(s=>{
+        const rect = s.getBoundingClientRect();
+        const top = rect.top + window.pageYOffset - 140;
+        const bottom = top + s.offsetHeight;
+        const id = s.getAttribute('id');
+        if(scrollY >= top && scrollY < bottom){
+          document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+          const link = document.querySelector('.nav-link[href="#'+id+'"]');
+          if(link) link.classList.add('active');
+        }
+      });
+
+      // to-top button
+      const toTop = document.getElementById('toTop');
+      if(scrollY > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+    }
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    document.getElementById('toTop').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Contact form (no backend) - shows local confirmation
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const out = document.getElementById('formMsg');
+      // simple local "send"
+      out.style.display = 'block';
+      out.style.color = '#1b5e20';
+      out.textContent = `Thanks ${name}! Your message is saved locally. Replace the form handler with a server or third-party email service to enable real sending.`;
+      form.reset();
+    });
+
+    // Social link placeholders — replace with actual URLs
+    const linkedin = document.getElementById('linkedinBtn');
+    const instagram = document.getElementById('instagramBtn');
+    const liSocial = document.getElementById('linkedinSocial');
+    const igSocial = document.getElementById('instagramSocial');
+
+    // Insert real links here (easy to edit)
+    const LINKS = {
+      linkedin: 'https://linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=palak-singh-995201387',
+      instagram: 'https://www.instagram.com/palak832683?igsh=a2tzNXp2azJkZzR0'
+    };
+    [linkedin,liSocial].forEach(el=>el.setAttribute('href',LINKS.linkedin));
+    [instagram,igSocial].forEach(el=>el.setAttribute('href',LINKS.instagram));
+
+    // Small touches: animate progress bars when skills visible
+    const skillSpans = document.querySelectorAll('.progress > span');
+    function animateSkills(){
+      skillSpans.forEach((s,idx)=>{
+        const w = s.style.width || '70%';
+        s.style.width = '0%';
+        setTimeout(()=> s.style.width = w, 300 + idx*120);
+      });
+    }
+    // Trigger when skills section enters
+    const skillsSection = document.getElementById('skills');
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ if(en.isIntersecting) animateSkills(); });
+    }, {threshold:0.25});
+    if(skillsSection) obs.observe(skillsSection);
+
+    // Randomize bubble opacity & durations slightly on load
+    document.querySelectorAll('.bubble').forEach(b=>{
+      const dur = (20 + Math.random()*30).toFixed(2)+'s';
+      b.style.animationDuration = dur;
+      b.style.opacity = (0.06 + Math.random()*0.12).toFixed(2);
+    });
+
+  </script>
+</body>
+</html>
